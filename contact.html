@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | KONEKT – Smart Digital Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png">
+  
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="back-link">&larr; KONEKT</a>
+
+      <nav class="pill-switcher" aria-label="Company Pages">
+        <a href="about.html" class="pill-tab">About</a>
+        <a href="contact.html" class="pill-tab active">Contact</a>
+        <a href="partners.html" class="pill-tab">Partners</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN DOCUMENT CONTENT -->
+  <main class="doc-container">
+    <p class="eyebrow">KONEKT – SMART DIGITAL BUSINESS</p>
+    <h1 class="doc-title">Contact Us</h1>
+    <p class="doc-meta">
+      Support Hours: Monday – Saturday, 9:00 AM – 6:00 PM (PHT) &nbsp;&bull;&nbsp; Response Time: Within 24 Hours
+    </p>
+
+    <!-- SUMMARY BOX -->
+    <div class="summary-box">
+      <p class="summary-text">
+        Need help activating your KONEKT Card, customizing your digital profile, or placing a bulk order for your team? Reach out directly using the channels below or send us a message through the form.
+      </p>
+      <div class="summary-divider"></div>
+      <div class="summary-grid">
+        <div>
+          <span class="summary-label">General &amp; Card Support</span>
+          <a href="mailto:support@konekt.ph" class="summary-value link">support@konekt.ph</a>
+        </div>
+        <div>
+          <span class="summary-label">Orders &amp; Business Inquiries</span>
+          <a href="mailto:hello@konekt.ph" class="summary-value link">hello@konekt.ph</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: DIRECT MESSAGE FORM -->
+    <section class="doc-section">
+      <h2><span class="sec-num">1.</span> Send Us a Message</h2>
+      <p>
+        Fill out the details below and a member of the KONEKT team will get back to you via email.
+      </p>
+
+      <form id="contactForm" class="doc-form">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="cName">Full Name</label>
+            <input type="text" id="cName" placeholder="Juan Dela Cruz" required />
+          </div>
+          <div class="field">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" placeholder="juan@example.com" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cSubject">Inquiry Category</label>
+          <select id="cSubject" required>
+            <option value="" disabled selected>Select a topic</option>
+            <option value="order">Card Order &amp; Delivery</option>
+            <option value="activation">Card Activation &amp; Account Support</option>
+            <option value="custom">Custom Card Design / Bulk Order</option>
+            <option value="privacy">Data Privacy / Account Request</option>
+            <option value="other">Other Inquiry</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" rows="5" placeholder="Write your message or order details here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-lime">Send Message</button>
+        <p class="form-status" id="contactStatus"></p>
+      </form>
+    </section>
+
+    <!-- SECTION 2: QUICK HELP -->
+    <section class="doc-section">
+      <h2><span class="sec-num">2.</span> Common Support Topics</h2>
+      <ul class="doc-list">
+        <li><strong>Card Linking &amp; Activation:</strong> Log in to your KONEKT dashboard to edit your profile link, username, and display details anytime.</li>
+        <li><strong>Custom Branded Cards:</strong> Looking for custom logos, matte black finishes, or team sets? Select <em>Custom Card Design / Bulk Order</em> above for pricing and mockups.</li>
+        <li><strong>Privacy &amp; Data Requests:</strong> For data access, correction, or deletion requests under RA 10173, email us with the subject line <em>Privacy Request</em>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/src/pages.js"></script>
+</body>
+</html>

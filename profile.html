@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mark Jerome (@emjhayyy) — Konekt Digital Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/profile.css" />
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png" />
+</head>
+<body>
+  <!-- Pure CSS Modal Toggles (QR Code & Exchange Contact) -->
+  <input type="checkbox" id="qrModalToggle" class="modal-toggle" aria-hidden="true" />
+  <input type="checkbox" id="exchangeModalToggle" class="modal-toggle" aria-hidden="true" />
+
+  <!-- Top Floating Utility Bar -->
+  <header class="profile-topbar">
+    <a href="index.html" class="brand-chip">
+      <span class="brand-dot">K</span>
+      <span id="pubTopHandle">konekt.ph/emjhayyy</span>
+    </a>
+
+    <div class="topbar-tools">
+      <label for="qrModalToggle" class="tool-pill" role="button" tabindex="0">QR Code</label>
+      <a href="dashboard.html" class="tool-pill accent">Edit Profile</a>
+    </div>
+  </header>
+
+  <!-- Main Centered Digital Business Card Container -->
+  <main class="profile-shell">
+    <article class="profile-card">
+      <!-- Cover Banner -->
+      <div class="profile-cover" id="pubCover">
+        <div class="cover-mesh"></div>
+        <span class="nfc-verified-badge">
+          <span class="live-dot"></span> NFC VERIFIED
+        </span>
+      </div>
+
+      <!-- Avatar & Identity Header -->
+      <section class="profile-identity">
+        <div class="avatar-ring">
+          <div class="avatar-initials" id="pubAvatar">MJ</div>
+          <span class="verified-check" title="Verified Konekt Member">&#10003;</span>
+        </div>
+
+        <div class="identity-text">
+          <h1 id="pubName">Mark Jerome</h1>
+          <p class="role-line" id="pubRoleLine">Product Designer &amp; Founder &bull; <strong>Konekt Philippines</strong></p>
+          <p class="location-line" id="pubLocation">Makati, Metro Manila, Philippines</p>
+        </div>
+
+        <p class="bio-text" id="pubBio">
+          Designing contactless NFC digital identities and modern web experiences for founders, executives, and creative teams across Southeast Asia.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="primary-cta-grid">
+          <button type="button" id="downloadVcardBtn" class="btn btn-primary">
+            Save Contact (vCard)
+          </button>
+          <label for="exchangeModalToggle" class="btn btn-secondary" role="button" tabindex="0">
+            Exchange Contact
+          </label>
+        </div>
+      </section>
+
+      <!-- Quick Contact Tiles -->
+      <section class="section-block" aria-label="Direct Contact Details">
+        <h2 class="section-title">DIRECT CONTACT</h2>
+        <div class="quick-contact-grid">
+          <a href="tel:+639175550194" class="contact-tile" id="pubPhoneTile">
+            <span class="tile-label">MOBILE / VIBER</span>
+            <strong class="tile-value" id="pubPhone">+63 917 555 0194</strong>
+          </a>
+
+          <a href="mailto:mark@konekt.ph" class="contact-tile" id="pubEmailTile">
+            <span class="tile-label">WORK EMAIL</span>
+            <strong class="tile-value" id="pubEmail">mark@konekt.ph</strong>
+          </a>
+
+          <a href="#whatsapp" class="contact-tile" id="pubWhatsappTile">
+            <span class="tile-label">WHATSAPP / HANDLE</span>
+            <strong class="tile-value" id="pubWhatsapp">@emjhayyy</strong>
+          </a>
+
+          <div class="contact-tile">
+            <span class="tile-label">OFFICE / CITY</span>
+            <strong class="tile-value" id="pubOffice">Makati, Metro Manila</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Image Carousel / Portfolio Showcase -->
+      <section class="section-block" id="pubCarouselSection" aria-label="Featured Gallery">
+        <div class="section-head-row">
+          <h2 class="section-title">GALLERY &amp; SHOWCASE</h2>
+          <span class="section-tag" id="carouselCounter">1 / 3</span>
+        </div>
+
+        <div class="konekt-carousel" id="profileCarousel">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="pubCarouselTrack">
+              <!-- Populated by JS -->
+            </div>
+            <button type="button" class="carousel-nav prev" id="carouselPrevBtn" aria-label="Previous slide">&#10094;</button>
+            <button type="button" class="carousel-nav next" id="carouselNextBtn" aria-label="Next slide">&#10095;</button>
+          </div>
+          <div class="carousel-dots" id="pubCarouselDots" role="tablist" aria-label="Slide pagination"></div>
+        </div>
+      </section>
+
+      <!-- Social & Custom Action Links -->
+      <section class="section-block" id="pubLinksSection" aria-label="Social and Portfolio Links">
+        <h2 class="section-title">LINKS &amp; SOCIALS</h2>
+        <div class="links-stack" id="pubLinksStack">
+          <!-- Populated dynamically from saved profile -->
+        </div>
+      </section>
+
+      <!-- Gaming & Esports Accounts -->
+      <section class="section-block" id="pubGamingSection" aria-label="Gaming and Esports Accounts">
+        <div class="section-head-row">
+          <h2 class="section-title">GAMING &amp; ESPORTS IDs</h2>
+          <span class="section-tag">IGN / RIOT / MLBB</span>
+        </div>
+
+        <div class="gaming-grid" id="pubGamingGrid">
+          <!-- Populated dynamically from saved profile -->
+        </div>
+      </section>
+
+      <!-- Payment / E-Wallet Quick Copy Section -->
+      <section class="section-block" id="pubPaymentSection" aria-label="Payment Channels">
+        <div class="section-head-row">
+          <h2 class="section-title">PAYMENT &amp; TRANSFERS</h2>
+          <span class="section-tag">TAP TO COPY</span>
+        </div>
+        <div class="payment-grid" id="pubPaymentGrid">
+          <button type="button" class="payment-pill" data-copy="0917 555 0194">
+            <span class="pay-tag">GCash</span>
+            <strong id="pubGcash">0917 ••• 0194</strong>
+          </button>
+          <button type="button" class="payment-pill" data-copy="@emjhayyy">
+            <span class="pay-tag">Maya</span>
+            <strong id="pubMaya">@emjhayyy</strong>
+          </button>
+          <button type="button" class="payment-pill" data-copy="4829">
+            <span class="pay-tag">BPI</span>
+            <strong id="pubBank">•••• 4829</strong>
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer Branding -->
+      <footer class="profile-footer">
+        <p>Powered by <a href="index.html"><strong>Konekt.</strong></a> &mdash; Smart NFC Digital Identity</p>
+        <a href="auth.html?mode=register" class="footer-cta">Create your own free digital profile &rarr;</a>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Pure CSS Modal 1: Share QR Code -->
+  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Profile QR Code">
+    <label for="qrModalToggle" class="modal-overlay-close" aria-hidden="true"></label>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Scan Digital Profile</h3>
+        <label for="qrModalToggle" class="close-x" role="button" tabindex="0">&times;</label>
+      </div>
+      <div class="qr-frame">
+        <div class="qr-pattern" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span class="qr-center">K</span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <p class="modal-handle" id="qrModalHandle">konekt.ph/emjhayyy</p>
+      <p class="modal-note">Point any smartphone camera to open <span id="qrModalName">Mark Jerome</span>&rsquo;s digital profile.</p>
+    </div>
+  </div>
+
+  <!-- Pure CSS Modal 2: Exchange Contact Form -->
+  <div class="modal-backdrop exchange-modal" role="dialog" aria-modal="true" aria-label="Share Your Contact Info">
+    <label for="exchangeModalToggle" class="modal-overlay-close" aria-hidden="true"></label>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Share Your Contact Info</h3>
+        <label for="exchangeModalToggle" class="close-x" role="button" tabindex="0">&times;</label>
+      </div>
+      <p class="modal-note left">Send your details straight to <span id="exchangeTargetName">Mark Jerome</span>&rsquo;s Konekt contacts.</p>
+      <form id="publicExchangeForm" action="#" method="post" class="exchange-form">
+        <input type="text" class="input-field" placeholder="Your Full Name *" required />
+        <input type="email" class="input-field" placeholder="Your Email Address *" required />
+        <input type="tel" class="input-field" placeholder="Your Mobile / Viber Number" />
+        <input type="text" class="input-field" placeholder="Company or Role (Optional)" />
+        <button type="submit" class="btn btn-primary btn-full">Send Contact Details &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Copy / vCard Toast -->
+  <div class="pub-toast" id="pubToast" role="status" aria-live="polite">Saved!</div>
+
+  <script src="/src/script.js" defer></script>
+  <script src="/src/profile.js" defer></script>
+</body>
+</html>

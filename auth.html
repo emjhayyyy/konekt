@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konekt Cloud - Log In or Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/auth.css" />
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png" />
+  <script src="/src/auth.js" defer></script>
+</head>
+<body>
+
+  <main class="auth-layout">
+    <!-- ======================================================================
+         LEFT PANEL: KONEKT BRAND SHOWCASE
+         ====================================================================== -->
+    <aside class="auth-showcase">
+      <div class="showcase-top">
+        <a href="index.html" class="brand-logo" aria-label="Back to Konekt Home">
+          <img class="logo" src="/assets/imgs/mainlogo-nobg.png" alt="Konekt Logo" onerror="this.style.display='none'" />
+          <span>Konekt.</span>
+        </a>
+        <a href="index.html" class="back-home-link">&larr; Back to Website</a>
+      </div>
+
+      <div class="showcase-center">
+        <div class="showcase-pill">
+          <span class="pill-dot"></span>
+          <span>KONEKT CLOUD WORKSPACE</span>
+        </div>
+        <h1>Manage your smart card in <span class="gradient-text">real time.</span></h1>
+        <p>Update your digital profile, track your analytics, and sync your contact details, no reprinting ever required.</p>
+
+        <!-- Mini 3D Preview Card -->
+        <div class="auth-preview-card">
+            <img class="card-logo" src="/assets/imgs/maincover-nobg.png">
+          <div class="card-top-row">
+            </svg>
+          </div>
+          <div class="card-bottom-row">
+            <div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-footer">
+        <span>&copy; 2026 Konekt. Manila, Philippines. All rights reserved.</span>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         RIGHT PANEL: LOGIN & REGISTER FORMS
+         ====================================================================== -->
+    <section class="auth-form-section">
+      <div class="mobile-auth-header">
+        <a href="index.html" class="brand-logo">
+          <img class="logo" src="/assets/imgs/mainlogo-nobg.png" alt="Konekt Logo" onerror="this.style.display='none'" />
+          <span>Konekt.</span>
+        </a>
+        <a href="index.html" class="back-home-link">&larr; Home</a>
+      </div>
+
+      <div class="auth-card">
+        <!-- Segmented Tab Switcher -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+          <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin">
+            Log In
+          </button>
+          <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="panelRegister">
+            Create Account
+          </button>
+        </div>
+
+        <div class="auth-panel" id="panelOtp" role="tabpanel" hidden>
+          <div class="panel-header">
+            <h2>Verify 6-Digit OTP</h2>
+            <p>Enter the 6-digit code sent to <strong id="otpTargetEmail">your email</strong> (valid for 10 minutes).</p>
+          </div>
+          <form id="verifyOtpForm">
+            <div class="form-group">
+              <label for="otpCodeInput">6-Digit Verification Code *</label>
+              <input
+                type="text"
+                id="otpCodeInput"
+                class="input-field"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="123456"
+                required
+                autocomplete="one-time-code"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Verify &amp; Continue &rarr;</button>
+          </form>
+          <div class="form-options" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+            <button type="button" class="text-link" id="resendOtpBtn">Resend Code</button>
+            <button type="button" class="text-link" id="backToAuthBtn">&larr; Back</button>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             LOGIN FORM PANEL (Strict Sequential Fields)
+             ==================================================================== -->
+        <div class="auth-panel active" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+          <div class="panel-header">
+            <h2>Welcome back</h2>
+            <p>Enter your credentials to access your Konekt Cloud dashboard.</p>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email Address *</label>
+              <input type="email" id="loginEmail" class="input-field" placeholder="you@company.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="loginPassword">Password *</label>
+                <button type="button" class="text-link" id="forgotPasswordBtn">Forgot password?</button>
+              </div>
+              <div class="password-wrapper">
+                <input type="password" id="loginPassword" class="input-field" placeholder="••••••••" required autocomplete="current-password" />
+                <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Show or hide password">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Keep me signed in for 30 days</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Sign In to Konekt Cloud &rarr;
+            </button>
+          </form>
+
+          <div class="divider"><span>or continue with</span></div>
+
+          <div class="social-auth-grid">
+            <button type="button" class="btn btn-secondary social-btn" data-provider="Google">Google</button>
+            <button type="button" class="btn btn-secondary social-btn" data-provider="Apple">Apple</button>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             REGISTER FORM PANEL (Strict Sequential Order: First -> Last -> Handle -> Email -> Password)
+             ==================================================================== -->
+        <div class="auth-panel" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister">
+          <div class="panel-header">
+            <h2>Create your Konekt ID</h2>
+            <p>Complete each field sequentially to claim your custom smart profile.</p>
+          </div>
+
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="regFirstName">First Name *</label>
+              <input type="text" id="regFirstName" class="input-field" placeholder="Mark" required autocomplete="given-name" />
+            </div>
+
+            <div class="form-group">
+              <label for="regLastName">Last Name *</label>
+              <input type="text" id="regLastName" class="input-field" placeholder="Jerome" required autocomplete="family-name" />
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email Address *</label>
+              <input type="email" id="regEmail" class="input-field" placeholder="you@company.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Create Password *</label>
+              <div class="password-wrapper">
+                <input type="password" id="regPassword" class="input-field" placeholder="Minimum 8 characters" minlength="8" required autocomplete="new-password" />
+                <button type="button" class="toggle-password" data-target="regPassword" aria-label="Show or hide password">
+                  Show
+                </button>
+              </div>
+              <div class="strength-bar" aria-hidden="true">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="agreeTerms" required />
+                <span>I agree to Konekt’s <a href="index.html#faq" class="text-link">Terms</a> &amp; <a href="index.html#faq" class="text-link">Privacy Policy</a>. *</span>
+              </label>
+            </div>
+
+           <button type="submit" class="btn btn-primary btn-full">
+              Create Konekt Account &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- ====================================================================
+             OTP CONFIRMATION PANEL (Triggered after Login or Register)
+             ==================================================================== -->
+        <div class="auth-panel" id="panelOtp" role="tabpanel" aria-labelledby="otpPanelTitle" hidden>
+          <div class="panel-header">
+            <span class="otp-purpose-badge" id="otpPurposeBadge">2-STEP EMAIL VERIFICATION</span>
+            <h2 id="otpPanelTitle">Confirm 6-digit code</h2>
+            <p>
+              We sent a 6-digit verification code to
+              <strong id="otpTargetEmail" style="color: #fff;">you@company.com</strong>.
+              Enter it below within 10 minutes.
+            </p>
+          </div>
+
+          <form id="verifyOtpForm" novalidate>
+            <div class="form-group">
+              <label for="otpDigit0">6-Digit One-Time Password *</label>
+              <div class="otp-box-grid" id="otpBoxGrid">
+                <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" class="otp-digit-input" id="otpDigit0" aria-label="Digit 1" autocomplete="one-time-code" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" class="otp-digit-input" id="otpDigit1" aria-label="Digit 2" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" class="otp-digit-input" id="otpDigit2" aria-label="Digit 3" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" class="otp-digit-input" id="otpDigit3" aria-label="Digit 4" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" class="otp-digit-input" id="otpDigit4" aria-label="Digit 5" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" class="otp-digit-input" id="otpDigit5" aria-label="Digit 6" required />
+              </div>
+              <!-- Hidden combined input synced automatically -->
+              <input type="hidden" id="otpCodeInput" name="otp" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="verifyOtpSubmitBtn">
+              Verify Code &amp; Continue &rarr;
+            </button>
+          </form>
+
+          <div class="otp-footer-actions">
+            <button type="button" class="text-link" id="resendOtpBtn" disabled>
+              Resend code in <span id="otpCooldownTimer">60</span>s
+            </button>
+            <button type="button" class="text-link" id="backToAuthBtn">
+              &larr; Change email / Go back
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+  </main>
+
+  <div class="toast" id="authToast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8F36A" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="authToastText">Success</span>
+  </div>
+
+</body>
+</html>

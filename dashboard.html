@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konekt Cloud — User Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/dashboard.css" />
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png" />
+</head>
+<body>
+  <input type="checkbox" id="sidebarToggle" class="toggle-input" aria-hidden="true" />
+
+  <div class="app-shell">
+    <label for="sidebarToggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <!-- Responsive Sidebar Navigation -->
+    <aside class="sidebar" aria-label="User Workspace Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-badge">K</span>
+          <span>Konekt.</span>
+        </a>
+        <label for="sidebarToggle" class="icon-btn mobile-close-btn" aria-label="Close Menu">&times;</label>
+      </div>
+
+      <div class="workspace-badge">USER WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+        <a href="#profile-editor" class="nav-link active">Digital Profile Editor</a>
+        <a href="#carousel-manager" class="nav-link">Image Carousel</a>
+        <a href="#links-manager" class="nav-link">Social &amp; Gaming Links</a>
+        <a href="profile.html" class="nav-link">View Public Profile &rarr;</a>
+        <a href="admin.html" class="nav-link">Switch to Admin View &rarr;</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-pill">
+          <span class="avatar-circle" id="sidebarAvatar">MJ</span>
+          <div class="user-meta">
+            <strong id="sidebarName">Mark Jerome</strong>
+            <span id="sidebarHandle">konekt.ph/emjhayyy</span>
+          </div>
+        </div>
+        <a href="index.html" class="btn btn-secondary btn-full">Back to Website</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebarToggle" class="icon-btn mobile-menu-btn" aria-label="Open Menu">&#9776;</label>
+          <div>
+            <h1>Digital Profile Editor</h1>
+            <p class="topbar-sub">Changes sync live to your phone preview and public profile URL.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="profile.html" id="previewLiveUrlBtn" class="btn btn-secondary">Preview Live URL</a>
+          <button type="submit" form="profileEditorForm" class="btn btn-primary">Save Changes</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Quick Overview Metrics -->
+        <section class="stats-grid" aria-label="Profile Performance">
+          <article class="stat-card">
+            <span class="stat-label">TOTAL NFC TAPS</span>
+            <strong class="stat-value">1,428</strong>
+            <span class="stat-trend positive">+18.4% this month</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">CONTACTS SAVED</span>
+            <strong class="stat-value">312</strong>
+            <span class="stat-trend positive">21.8% save rate</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">ACTIVE CARD</span>
+            <strong class="stat-value">Matte Obsidian</strong>
+            <span class="stat-trend">ID #KN-8841</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">PROFILE STATUS</span>
+            <strong class="stat-value text-emerald">Published</strong>
+            <span class="stat-trend" id="statHandleText">konekt.ph/emjhayyy</span>
+          </article>
+        </section>
+
+        <div class="panel-card" id="noCardNotice" hidden style="margin-bottom: 20px; border-color: rgba(216,243,106,0.35);">
+          <strong>Activate Your Physical NFC Card:</strong> Enter your <code>KNKT-XXX-XXX</code> code below to unlock profile editing and publish your live digital card.
+        </div>
+
+        <section class="panel-card" id="card-activation-panel" style="margin-bottom: 20px;">
+          <div class="panel-head">
+            <h2>Activate Konekt NFC Card</h2>
+            <span class="mono-tag">KNKT-XXX-XXX</span>
+          </div>
+          <form id="activateCardForm" class="form-row-2" style="gap: 12px; align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="activateCardCodeInput">Card Activation Code *</label>
+              <input type="text" id="activateCardCodeInput" class="input-field" placeholder="KNKT-A8F-92X" maxlength="13" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="activateCardHandleInput">Bind to Profile Slug (@username)</label>
+              <input type="text" id="activateCardHandleInput" class="input-field" placeholder="emjhayyy" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary btn-sm">Activate Card &amp; Link Profile</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Editor + Live Mobile Card Preview Grid -->
+        <section class="editor-grid" id="profile-editor">
+          <!-- Left: Digital Profile Edit Form -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Edit Public Profile</h2>
+              <span class="mono-tag">DIRECT TAP MODE</span>
+            </div>
+
+            <form id="profileEditorForm" action="#" method="post" class="profile-form">
+              <div class="avatar-upload-row">
+                <div class="avatar-circle lg" id="editorAvatarPreview">MJ</div>
+                <div class="avatar-upload-info">
+                  <strong>Profile Photo</strong>
+                  <p>JPG, PNG or WebP. Updates live preview &amp; public website.</p>
+                  <div class="avatar-btn-group">
+                    <label class="btn btn-secondary btn-sm">
+                      Upload Photo
+                      <input type="file" id="profAvatarInput" accept="image/*" class="hidden-file" />
+                    </label>
+                    <button type="button" id="resetAvatarBtn" class="btn btn-secondary btn-sm">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profName">Full Display Name *</label>
+                  <input type="text" id="profName" class="input-field" value="Mark Jerome" required />
+                </div>
+                <div class="form-group">
+                  <label for="profHandle">Custom Konekt URL *</label>
+                  <div class="url-prefix-box">
+                    <span class="url-prefix">konekt.ph/</span>
+                    <input type="text" id="profHandle" class="input-field" value="emjhayyy" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profRole">Job Title / Role</label>
+                  <input type="text" id="profRole" class="input-field" value="Product Designer & Founder" />
+                </div>
+                <div class="form-group">
+                  <label for="profCompany">Company / Brand</label>
+                  <input type="text" id="profCompany" class="input-field" value="Konekt Philippines" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profBio">Bio / Tagline</label>
+                <textarea id="profBio" rows="3" class="input-field">Designing contactless NFC digital identities and modern web experiences for founders, executives, and creative teams across Southeast Asia.</textarea>
+              </div>
+
+              <div class="section-divider">Contact Details &amp; vCard</div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profEmail">Public Email</label>
+                  <input type="email" id="profEmail" class="input-field" value="mark@konekt.ph" />
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Mobile / Viber / WhatsApp</label>
+                  <input type="tel" id="profPhone" class="input-field" value="+63 917 555 0194" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="profLocation">City / Location</label>
+                <input type="text" id="profLocation" class="input-field" value="Makati, Metro Manila, Philippines" />
+              </div>
+
+              <!-- Image Carousel Manager -->
+              <div class="section-divider-bar" id="carousel-manager">
+                <span class="section-divider-title">Gallery &amp; Image Carousel</span>
+                <label class="btn btn-secondary btn-sm add-platform-btn">
+                  + Upload Slide
+                  <input type="file" id="carouselUploadInput" accept="image/*" multiple class="hidden-file" />
+                </label>
+              </div>
+
+              <p class="helper-subtext">
+                Add portfolio shots, products, or event photos. Visitors can swipe through them on your public profile.
+              </p>
+
+              <div class="carousel-url-adder">
+                <input type="url" id="carouselImageUrlInput" class="input-field" placeholder="Or paste image URL (https://...)" />
+                <input type="text" id="carouselCaptionInput" class="input-field" placeholder="Slide title / caption" />
+                <button type="button" id="addCarouselUrlBtn" class="btn btn-secondary btn-sm">Add Slide</button>
+              </div>
+
+              <div class="carousel-editor-list" id="carouselEditorList">
+                <!-- Populated dynamically by script.js -->
+              </div>
+
+              <!-- Dynamic Social Media, Esports & Action Links Section -->
+              <div class="section-divider-bar" id="links-manager">
+                <span class="section-divider-title">Social, Esports &amp; Action Links</span>
+                <button type="button" id="openPlatformModalBtn" class="btn btn-secondary btn-sm add-platform-btn">
+                  + Add Platform
+                </button>
+              </div>
+
+              <p class="helper-subtext">
+                Click <strong>+ Add Platform</strong> to add Social Media, Esports/Gaming IDs, Messaging apps, or Creator links.
+              </p>
+
+              <div class="social-links-list" id="activeLinksList"></div>
+
+              <div class="section-divider">Payment &amp; E-Wallets</div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="profGcash">GCash Number</label>
+                  <input type="text" id="profGcash" class="input-field" value="0917 ••• 0194" />
+                </div>
+                <div class="form-group">
+                  <label for="profMaya">Maya Handle</label>
+                  <input type="text" id="profMaya" class="input-field" value="@emjhayyy" />
+                </div>
+                <div class="form-group">
+                  <label for="profBank">Bank / BPI</label>
+                  <input type="text" id="profBank" class="input-field" value="•••• 4829" />
+                </div>
+              </div>
+
+              <div class="form-footer-bar">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="profLeadCapture" checked />
+                  <span>Enable Lead Capture popup when someone taps my card</span>
+                </label>
+                <button type="submit" class="btn btn-primary">Save &amp; Publish Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Upgraded Live Mobile Tap Preview -->
+          <aside class="preview-column" aria-label="Live Digital Card Preview">
+            <div class="panel-card sticky-preview">
+              <div class="panel-head">
+                <div>
+                  <h2>Live Tap Preview</h2>
+                  <span class="preview-url-pill" id="previewUrlBadge">konekt.ph/emjhayyy</span>
+                </div>
+                <span class="status-dot-label"><span class="dot-live"></span> LIVE SYNC</span>
+              </div>
+
+              <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="phone-cover">
+                    <span class="phone-nfc-pill">NFC VERIFIED</span>
+                  </div>
+                  <div class="phone-avatar" id="previewAvatar">MJ</div>
+                  <h3 id="previewName">Mark Jerome</h3>
+                  <p class="phone-role" id="previewRole">Product Designer &amp; Founder &bull; Konekt Philippines</p>
+                  <p class="phone-location" id="previewLocation">Makati, Metro Manila, Philippines</p>
+                  <p class="phone-bio" id="previewBio">Designing contactless NFC digital identities and modern web experiences for founders, executives, and creative teams across Southeast Asia.</p>
+
+                  <div class="phone-cta-group">
+                    <span class="btn btn-primary btn-full btn-sm">Save Contact (vCard)</span>
+                    <span class="btn btn-secondary btn-full btn-sm">Exchange Info</span>
+                  </div>
+
+                  <!-- Live Contact Tiles Mini -->
+                  <div class="phone-mini-contacts">
+                    <div class="phone-mini-tile">
+                      <span>MOBILE</span>
+                      <strong id="previewPhone">+63 917 555 0194</strong>
+                    </div>
+                    <div class="phone-mini-tile">
+                      <span>EMAIL</span>
+                      <strong id="previewEmail">mark@konekt.ph</strong>
+                    </div>
+                  </div>
+
+                  <!-- Live Image Carousel Preview -->
+                  <div class="phone-carousel-box" id="previewCarouselBox">
+                    <div class="phone-carousel-head">
+                      <span>GALLERY SHOWCASE</span>
+                      <span id="previewCarouselCount">1 / 3</span>
+                    </div>
+                    <div class="phone-carousel-frame">
+                      <img id="previewCarouselImg" src="" alt="Slide preview" />
+                      <div class="phone-carousel-overlay">
+                        <strong id="previewCarouselTitle">Slide Title</strong>
+                      </div>
+                      <button type="button" class="phone-car-btn prev" id="prevPhoneSlideBtn" aria-label="Previous">&#10094;</button>
+                      <button type="button" class="phone-car-btn next" id="nextPhoneSlideBtn" aria-label="Next">&#10095;</button>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic Live Links Preview -->
+                  <div class="phone-links" id="previewLinksContainer"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RESPONSIVE PLATFORM SELECTOR MODAL (SOCIAL MEDIA, ESPORTS & MORE)
+       ======================================================================== -->
+  <div class="modal-overlay" id="platformModal" role="dialog" aria-modal="true" aria-labelledby="platformModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="platformModalTitle">Add Social, Esports &amp; Action Links</h3>
+          <p>Select a platform to add it to your public profile editor.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closePlatformModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-controls">
+        <input
+          type="search"
+          id="platformSearchInput"
+          class="input-field"
+          placeholder="Search Facebook, Valorant, Mobile Legends, TikTok, Discord..."
+          autocomplete="off"
+        />
+
+        <div class="category-tabs" id="platformCategoryTabs" role="tablist">
+          <button type="button" class="cat-tab active" data-category="all">All Platforms</button>
+          <button type="button" class="cat-tab" data-category="social">Social Media</button>
+          <button type="button" class="cat-tab" data-category="esports">Esports &amp; Gaming</button>
+          <button type="button" class="cat-tab" data-category="messaging">Messaging</button>
+          <button type="button" class="cat-tab" data-category="creator">Creator &amp; Business</button>
+        </div>
+      </div>
+
+      <div class="platform-catalog-grid" id="platformCatalogGrid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Profile updated &amp; synced!</span>
+  </div>
+
+  <script src="/src/script.js"></script>
+</body>
+</html>

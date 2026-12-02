@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Konekt - Smart Connections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png">
+
+  <script src="/src/script.js" defer></script>
+
+</head>
+<body>
+
+      <!-- 1. KONEKT. Preloader Overlay -->
+      <div id="konekt-loader" aria-hidden="true">
+        <div class="loader-content">
+          
+          <!-- Animated NFC Card & Signal Waves -->
+          <div class="nfc-stage">
+            <div class="nfc-wave wave-1"></div>
+            <div class="nfc-wave wave-2"></div>
+            <div class="nfc-wave wave-3"></div>
+            
+            <div class="nfc-card-icon">
+              <div class="card-chip"></div>
+              <!-- Contactless / NFC Icon -->
+              <svg class="nfc-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
+                <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+                <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
+                <path d="M16.37 2a20.16 20.16 0 0 1 0 20" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Brand Wordmark Reveal -->
+          <div class="brand-reveal">
+            <h1 class="loader-logo">KONEKT<span class="accent-dot">.</span></h1>
+            <p class="loader-tagline">A SMARTER WAY TO <span class="accent-dot">KONEKT</span></p>
+          </div>
+
+          <!-- Minimal Progress Bar -->
+          <div class="loader-progress-track">
+            <div class="loader-progress-bar" id="loader-bar"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. KONEKT. Terms & Conditions Gate Modal -->
+      <div id="konekt-terms-modal" class="terms-overlay" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
+        <div class="terms-card">
+          
+          <!-- Modal Header -->
+          <div class="terms-header">
+            <div class="terms-brand">
+              <span class="brand-name">KONEKT</span></span>
+              <span class="terms-badge">USER AGREEMENT</span>
+            </div>
+            <h2 id="terms-title">Before You Enter</h2>
+            <p class="terms-subtitle">
+              Please review and accept our Terms &amp; Conditions and Privacy Policy to continue to the KONEKT platform.
+            </p>
+          </div>
+
+          <!-- Scrollable Terms Summary Box -->
+          <div class="terms-scroll-box" tabindex="0">
+            <h4>1. Konekt Card Activation &amp; Ownership</h4>
+            <p>
+              Each KONEKT physical smart card is paired with a unique activation code (<code>KNKT-XXX-XXX</code>). Once claimed and linked to your account, you are responsible for maintaining the security of your login credentials and profile links.
+            </p>
+
+            <h4>2. Digital Profile Content &amp; Conduct</h4>
+            <p>
+              You retain ownership of the photos, social handles, gaming links, and contact details you publish on your public KONEKT profile. You agree not to upload unlawful, infringing, malicious, or impersonating content.
+            </p>
+
+            <h4>3. Subscription Tiers &amp; Features</h4>
+            <p>
+              Certain profile customization features - including custom cover banners, multi-image carousels, and advanced analytics are governed by your active KONEKT plan tier.
+            </p>
+
+            <h4>4. Privacy &amp; Public Tap Visibility</h4>
+            <p>
+              Information added to your public digital card is intentionally viewable by anyone who taps your NFC card or visits your profile URL. We process account data in accordance with our Privacy Policy and applicable data protection laws.
+            </p>
+
+            <p class="terms-full-link">
+              Need the complete legal document? <a href="/terms.html" rel="noopener noreferrer">Read Full Terms &amp; Conditions</a> and <a href="/privacy.html" rel="noopener noreferrer">Privacy Policy</a>.
+            </p>
+          </div>
+
+          <!-- Agreement Checkbox & Action Button -->
+          <div class="terms-footer">
+            <label class="terms-checkbox-label" for="accept-terms-checkbox">
+              <input type="checkbox" id="accept-terms-checkbox" />
+              <span class="custom-checkbox"></span>
+              <span>I have read and agree to the <strong>KONEKT Terms &amp; Conditions</strong> and <strong>Privacy Policy</strong>.</span>
+            </label>
+
+            <button type="button" id="accept-terms-btn" class="terms-submit-btn" disabled>
+              <span>Accept &amp; Enter</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+  <!-- ========================================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="Konekt Home">
+        <img class="logo" src="/assets/imgs/mainlogo-nobg.png">
+        <span>Konekt.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions" id="navActionsSlot">
+        <a href="auth.html" class="btn btn-ghost">Log In</a>
+        <a href="#pricing" class="btn btn-primary">Get Your Card</a>
+      </div>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Responsive Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-inner">
+        <a href="#features" onclick="closeDrawer()">Features</a>
+        <a href="#how-it-works" onclick="closeDrawer()">How It Works</a>
+        <a href="#pricing" onclick="closeDrawer()">Pricing</a>
+        <a href="#faq" onclick="closeDrawer()">FAQ</a>
+        <div class="mobile-drawer-actions">
+          <a href="auth.html" class="btn btn-secondary" onclick="closeDrawer(); showToast('Konekt Cloud Login — demo workspace unlocked.')">Log In</a>
+          <a href="#pricing" class="btn btn-primary" onclick="closeDrawer()">Get Your Card</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. RESPONSIVE HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>Konekt - Smart Digital Business</span>
+          </div>
+
+          <h1>A Smarter Way to <span class="gradient-text">Konekt.</span><br /></h1>
+
+          <p class="hero-desc">
+            Share your contact, personal informations, game accounts and social links in 0.2 seconds with a single tap. Built for modern professionals and high-velocity teams, no app required.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#pricing" class="btn btn-primary">
+              Get Your Card
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="activate.html" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
+                Activate Card
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>24/7</strong>
+              <span>Online Presence</span>
+            </div>
+            <div class="stat-box">
+              <strong>Unlimited</strong>
+              <span>Profile Updates</span>
+            </div>
+            <div class="stat-box">
+              <strong>NFC</strong>
+              <span>Smart Technology</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D-Tilt Konekt NFC Card + Live Smartphone Digital Profile -->
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-glow"></div>
+
+          <!-- Smartphone Profile Preview -->
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-island"></div>
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span class="nfc-badge-live">
+                  <span class="live-dot"></span> NFC CONNECTED
+                </span>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">konekt.ph/emjhayyy</span>
+              </div>
+
+              <div class="profile-avatar">MJ</div>
+              <div class="profile-meta">
+                <h3>Mark Jerome</h3>
+                <p>Ceo at Konekt</p>
+              </div>
+
+              <button type="button" class="save-vcf-btn" id="saveVcfBtn">
+                Save Contact
+              </button>
+
+              <div class="phone-links">
+                <button type="button" class="phone-link-item" onclick="showToast('Opening Elena’s Calendly booking link...')">
+                  <span>Instagram • @em.jhayyyyy </span>
+                  <span>&rarr;</span>
+                </button>
+                <button type="button" class="phone-link-item" onclick="showToast('Opening LinkedIn Executive Profile...')">
+                  <span>Tiktok • @https.emjhayyy</span>
+                  <span>&rarr;</span>
+                </button>
+                <button type="button" class="phone-link-item" onclick="showToast('Downloading Product Overview PDF...')">
+                  <span>Facebook • @mjseraspi0214 </span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating 3D-Tilt Physical Metal NFC Card -->
+          <div class="hero-nfc-card" id="heroNfcCard">
+           <img class="card-logo" src="/assets/imgs/maincover-nobg.png">
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3.CONTINUOUS INFINITE MARQUEE TICKER
+         ====================================================================== -->
+    <section class="konekt-marquee" aria-label="Konekt Key Highlights">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span class="marquee-item"><span class="marquee-dot"></span> CUSTOM DIGITAL PROFILES</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> NO APP REQUIRED</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> ONE-TAP CONTACT SHARING</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> REAL-TIME CLOUD UPDATES</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> SMART NFC TECHNOLOGY</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> CONNECT SMARTER WITH KONEKT</span>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span class="marquee-item"><span class="marquee-dot"></span> CUSTOM DIGITAL PROFILES</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> NO APP REQUIRED</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> ONE-TAP CONTACT SHARING</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> REAL-TIME CLOUD UPDATES</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> SMART NFC TECHNOLOGY</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> CONNECT SMARTER WITH KONEKT</span>
+    </div>
+  </div> 
+  </section> 
+
+    <!-- ======================================================================
+         4. BENTO GRID FEATURES SECTION
+         ====================================================================== -->
+    <section class="section-padding" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Konekt Card Features</span>
+          <h2>Everything you need to <span class="gradient-text">network smarter</span></h2>
+          <p>Turn every in-person handshake into a measurable pipeline opportunity with hardware and software engineered in harmony.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
+              </div>
+              <h3>Smart NFC Technology</h3>
+              <p>Tap the card on any iPhone or Android device to instantly share your digital profile, zero app downloads required for your recipient.</p>
+            </div>
+            <span class="bento-meta">Instant Tap-to-Connect</span>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"></path></svg>
+              </div>
+              <h3>Real-Time Updates</h3>
+              <p>Want to change your profile? Edit your contact details, social links, and information anytime without replacing your card.</p>
+            </div>
+            <span class="bento-meta">Always Updated, Zero Reprinting Needed</span>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+              </div>
+              <h3>Instant Contact Sharing</h3>
+              <p>Share your phone number, email, social media, and business information in one place.</p>
+            </div>
+            <span class="bento-meta">All Your Contacts In One Place</span>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </div>
+              <h3>Profile Analytics</h3>
+              <p>See how often you card gets tapped, Contact saves, and Link engagement.</p>
+            </div>
+            <span class="bento-meta">Track Your Networking Performance</span>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <h3>One - Tap Contact Saving</h3>
+              <p>Allow visitors to quickly save your contact information directly to their smartphones.</p>
+            </div>
+            <span class="bento-meta">Save Contacts Without The Hassle</span>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <h3>Privacy & Security Controls</h3>
+              <p>Protect sensitive links, Manage profile visibility and control which personal information is publicly displayed.</p>
+            </div>
+            <span class="bento-meta">Your Information, Your Control</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. HOW IT WORKS (3-STEP RESPONSIVE TIMELINE)
+         ====================================================================== -->
+    <section class="section-padding" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Simple 3-Step</span>
+          <h2>From unboxing to <span class="gradient-text">instant connections</span></h2>
+          <p>Launch your digital identity and start saving contacts at every conference, meeting, and even at your school.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-step">
+            <div class="step-badge">01</div>
+            <h3>Get Your Konekt Card</h3>
+            <p>Choose your preferred card and create your personalized digital profile. Set up your information, social links, and contact details in one place.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-badge">02</div>
+            <h3>Tap &amp; Share</h3>
+            <p>Simply tap your Konekt Card on a compatible smartphone to instantly open and share your digital profile. No app installation required for recipients.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-badge">03</div>
+            <h3>Connect &amp; Grow</h3>
+            <p>Let people explore your profile, save your contact information, and connect with your social platforms. Turn everyday introductions into valuable opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. INTERACTIVE PRICING SECTION
+         ====================================================================== -->
+    <section class="section-padding" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Konekt Card Pricing</span>
+          <h2>Plans built for <span class="gradient-text">individuals &amp; teams</span></h2>
+          <p>Start with a starter digital profile or choose plans for exclusive features.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <div class="price-card">
+            <h3>Starter</h3>
+            <p class="price-subtitle">Designed for small businesses, entrepreneurs, and individuals who want a simple way to share one social media or online link.</p>
+            <div class="price-figure">
+              <span class="val">₱199</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Social Media &amp; Website Links (Limited) 
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Basic Digital Profile
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Unlimited Changes
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Responsive Profile
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" onclick="showToast('Free Starter digital profile activated!')">Get Starter Card</button>
+          </div>
+
+          <!-- Pro (Most Popular) -->
+          <div class="price-card popular">
+            <span class="popular-tag">Most Popular</span>
+            <h3>Pro</h3>
+            <p class="price-subtitle">Designed for professionals, freelancers, creators, and individuals who want a complete and personalized digital identity.</p>
+            <div class="price-figure">
+              <span class="val">₱399</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Unlimited Social Media &amp; Website Links
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Fully customizable digital profile
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Real-time Profile Updates
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Esports &amp; Gaming ID Integration
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Profile Analytics and Engagement Tracking
+              </li>
+            </ul>
+            <button type="button" class="btn btn-primary" onclick="showToast('Pro Plan selected — 14-day free trial started!')">Upgrade to Pro</button>
+          </div>
+
+          <!-- Teams -->
+          <div class="price-card">
+            <h3>Business</h3>
+            <p class="price-subtitle">Designed for companies, organizations, and business owners who need a complete digital business profile to showcase their brand.</p>
+            <div class="price-figure">
+              <span class="val">₱1,999</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                All Pro Features Included
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Custom Company Branding and Logo
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Products and Services Showcase
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Business Location Integration
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" onclick="showToast('Enterprise Team specialist notified!')">Get Business Card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. INTERACTIVE FAQ ACCORDION & FINAL CTA BANNER
+         ====================================================================== -->
+    <section class="section-padding" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2>Got questions? <span class="gradient-text">We’ve got answers.</span></h2>
+          <p>Find everything you need to know about Konekt Cards, compatibility, profile customization, and how our digital networking solution works.</p>
+        </div>
+
+        <div class="faq-stack" id="faqStack">
+          <div class="faq-box open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Does the other person need an app to receive my info?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              No! Recipients don't need to install an application or create an account. They simply tap your KONEKT Card on a compatible smartphone to view your digital profile directly through their browser.
+            </div>
+          </div>
+
+          <div class="faq-box">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Which phones support Konekt Smart Card?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              All modern iPhones (iPhone XR, XS, 11, 12, 13, 14, 15, 16 and newer) and almost all Android devices support background NFC tap out of the box.
+            </div>
+          </div>
+
+          <div class="faq-box">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I update my details after printing?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Absolutely! Your digital profile can be updated anytime through your Konekt Cloud account. Change your contact details, social media links, photos, and other information without needing to purchase or print a new card.
+            </div>
+          </div>
+
+          <div class="faq-box">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need an internet connection to use Konekt?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Yes. An internet connection is required on the receiving smartphone to load your digital profile after tapping the card.
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Gradient CTA Banner -->
+        <div class="cta-banner">
+          <h2>Make Every Connection Count.</h2>
+          <p>Upgrade the way you connect, share, and present yourself. Get your own Konekt Card and bring your digital identity wherever you go.</p>
+          <div class="cta-banner-actions">
+            <a href="#pricing" class="btn btn-primary">Get Your Konekt Card</a>
+            <a href="#pricing" class="btn btn-secondary">Compare Plans</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       9. 4-COLUMN RESPONSIVE FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="#" class="brand-logo">
+            <span class="brand-mark"> <img class="logo" src="/assets/imgs/mainlogo-nobg.png">
+            </span>
+            <span>Konekt</span>
+          </a>
+          <p>Smart digital cards, instant contact sharing, and team/business networking built for the modern world.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="partner.html">Partnership</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Socials</h4>
+          <ul>
+            <li><a href="https://www.facebook.com/konektbrand.ph/" target="_blank">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Tiktok</a></li>
+            <li><a href="#">Discord Server</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Konekt Updates</h4>
+          <p style="font-size: 0.875rem; color: var(--text-secondary);">Releases, updates, and news.</p>
+          <form class="footer-form" id="newsletterForm">
+            <input type="email" placeholder="you@company.com" required aria-label="Email Address" />
+            <button type="submit" class="btn btn-primary" style="padding: 11px 16px;">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Konekt. Manila, Philippines. All rights reserved.</span>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="security.html">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       10. FLOATING BOTTOM-RIGHT ACCOUNT SYSTEM & AUTH REQUIRED MODAL
+       ======================================================================== -->
+  <div class="floating-account-widget" id="floatingAccountWidget">
+
+    <!-- Expandable Popover Menu (Opens upward ONLY when logged in) -->
+    <div class="floating-account-menu" id="floatingAccountMenu" hidden>
+      <div class="floating-menu-header">
+        <span class="floating-user-name" id="floatingMenuName">Mark Jerome</span>
+        <span class="floating-user-handle" id="floatingMenuHandle">konekt.ph/emjhayyy</span>
+      </div>
+      <div class="floating-menu-divider"></div>
+      <a href="dashboard.html" class="floating-menu-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Edit Digital Profile</span>
+      </a>
+      <a href="https://konekt.ph/emjhayyy" class="floating-menu-item" id="floatingLiveCardLink" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <span>View Live Card</span>
+      </a>
+      <div class="floating-menu-divider"></div>
+      <button type="button" class="floating-menu-item logout-btn" id="floatingLogoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        <span>Log Out</span>
+      </button>
+    </div>
+
+    <!-- Main Floating Trigger Button (Updates automatically based on login state) -->
+    <button type="button" class="floating-account-pill" id="floatingAccountTrigger" aria-expanded="false" aria-label="Account Status">
+      <span class="floating-avatar" id="floatingAvatar">
+        <!-- Guest User Icon (Shown when logged out) -->
+        <svg id="floatingGuestIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <!-- User Initials (Shown when logged in) -->
+        <span id="floatingUserInitials" hidden>MJ</span>
+        <span class="floating-status-dot" id="floatingStatusDot" hidden></span>
+      </span>
+
+      <span class="floating-pill-info">
+        <span class="floating-pill-title" id="floatingPillTitle">My Account</span>
+        <span class="floating-pill-sub" id="floatingPillSub">Not logged in</span>
+      </span>
+
+      <svg class="floating-chevron" id="floatingChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       11. LOGIN / REGISTER REQUIRED POP-UP MODAL
+       ======================================================================== -->
+  <div class="auth-prompt-backdrop" id="authPromptModal" hidden>
+    <div class="auth-prompt-card" role="dialog" aria-modal="true" aria-labelledby="authPromptTitle">
+      <button type="button" class="auth-prompt-close" id="closeAuthPromptBtn" aria-label="Close popup">&times;</button>
+
+      <div class="auth-prompt-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
+
+      <h3 id="authPromptTitle">Account Required</h3>
+      <p>You need to log in or register a Konekt account to access your digital profile, edit links, and manage your NFC card.</p>
+
+      <div class="auth-prompt-actions">
+        <a href="auth.html" class="btn btn-primary">Log In to Konekt</a>
+        <a href="auth.html?mode=register" class="btn btn-secondary">Create Free Account</a>
+      </div>
+
+      <!-- Optional Quick Demo Login button for testing state updates right on the page -->
+      <button type="button" class="auth-demo-login-btn" id="demoInstantLoginBtn">
+        Preview Logged-In State (Demo)
+      </button>
+    </div>
+  </div>
+</body>
+</html>

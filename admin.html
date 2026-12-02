@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konekt Cloud — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png" />
+  
+</head>
+<body>
+  <input type="checkbox" id="sidebarToggle" class="toggle-input" aria-hidden="true" />
+
+  <div class="app-shell">
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" aria-label="Admin Console Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-badge">K</span>
+          <span>Konekt.</span>
+        </a>
+        <label for="sidebarToggle" class="icon-btn mobile-close-btn" aria-label="Close Menu">&times;</label>
+      </div>
+
+      <div class="workspace-badge admin">OWNER / ADMIN CONSOLE</div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-link active">Overview &amp; Revenue</a>
+        <a href="#users-table" class="nav-link">Users &amp; Profiles</a>
+        <a href="#orders-fulfillment" class="nav-link">NFC Card Orders</a>
+        <a href="#inventory" class="nav-link">Card Inventory</a>
+        <a href="dashboard.html" class="nav-link">Switch to User Dashboard &rarr;</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-pill">
+          <span class="avatar-circle">OW</span>
+          <div class="user-meta">
+            <strong>Konekt Owner</strong>
+            <span>Super Admin</span>
+          </div>
+        </div>
+        <a href="index.html" class="btn btn-secondary btn-full">Back to Website</a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebarToggle" class="icon-btn mobile-menu-btn" aria-label="Open Menu">&#9776;</label>
+          <div>
+            <h1>Owner &amp; Admin Console</h1>
+            <p class="topbar-sub">Manage card orders, registered users, NFC inventory, and platform revenue.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="dashboard.html" class="btn btn-secondary">My Profile</a>
+          <a href="#orders-fulfillment" class="btn btn-primary">+ New Card Batch</a>
+        </div>
+      </header>
+
+      <main class="content-area" id="overview">
+        <!-- Admin KPI Cards -->
+        <section class="stats-grid" aria-label="Business Metrics">
+          <article class="stat-card">
+            <span class="stat-label">MONTHLY REVENUE</span>
+            <strong class="stat-value">&#8369;486,500</strong>
+            <span class="stat-trend positive">+24.2% vs last month</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">REGISTERED USERS</span>
+            <strong class="stat-value">4,892</strong>
+            <span class="stat-trend positive">+142 this week</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">PENDING ENGRAVINGS</span>
+            <strong class="stat-value text-lime">19 Orders</strong>
+            <span class="stat-trend">Avg turnaround: 18 hrs</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">TOTAL PLATFORM TAPS</span>
+            <strong class="stat-value">184.9K</strong>
+            <span class="stat-trend positive">99.98% uptime</span>
+          </article>
+        </section>
+
+        <!-- Admin Split Layout: Card Orders Table + Inventory & Quick Controls -->
+        <section class="admin-grid">
+          <!-- Left: Recent NFC Card Orders & Users -->
+          <div class="panel-card" id="orders-fulfillment">
+            <div class="panel-head">
+              <h2>Recent Card Orders &amp; Accounts</h2>
+              <div class="filter-bar">
+                <input type="search" class="input-field input-sm" placeholder="Search name, URL, or order #..." aria-label="Search orders" />
+              </div>
+            </div>
+
+            <div class="table-responsive" id="users-table">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer &amp; Handle</th>
+                    <th>Card Edition</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Customer">
+                            <div class="table-user">
+                                <span class="avatar-circle sm">MJ</span>
+                                <div>
+                                <strong>Mark Jerome</strong>
+                                <span>konekt.ph/emjhayyy</span>
+                                </div>
+                            </div>
+                            </td>
+                            <td data-label="Edition">Brushed Titanium</td>
+                            <td data-label="Amount" class="mono-cell">&#8369;2,499</td>
+                            <td data-label="Status"><span class="badge badge-success">Active</span></td>
+                            <td data-label="Action"><a href="dashboard.html" class="table-link">Manage</a></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Customer">
+                            <div class="table-user">
+                                <span class="avatar-circle sm">AR</span>
+                                <div>
+                                <strong>Andrea Reyes</strong>
+                                <span>konekt.ph/andreareyes</span>
+                                </div>
+                            </div>
+                            </td>
+                            <td data-label="Edition">Matte Obsidian PVC</td>
+                            <td data-label="Amount" class="mono-cell">&#8369;1,299</td>
+                            <td data-label="Status"><span class="badge badge-warning">Engraving</span></td>
+                            <td data-label="Action"><a href="#edit-order" class="table-link">Fulfill</a></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Customer">
+                            <div class="table-user">
+                                <span class="avatar-circle sm">CS</span>
+                                <div>
+                                <strong>Carlos Santos</strong>
+                                <span>konekt.ph/carlossantos</span>
+                                </div>
+                            </div>
+                            </td>
+                            <td data-label="Edition">24K Gold Metal</td>
+                            <td data-label="Amount" class="mono-cell">&#8369;3,499</td>
+                            <td data-label="Status"><span class="badge badge-warning">Pending</span></td>
+                            <td data-label="Action"><a href="#edit-order" class="table-link">Approve</a></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Customer">
+                            <div class="table-user">
+                                <span class="avatar-circle sm">SL</span>
+                                <div>
+                                <strong>Sofia Lim</strong>
+                                <span>konekt.ph/sofialim</span>
+                                </div>
+                            </div>
+                            </td>
+                            <td data-label="Edition">Team Pack (10 Cards)</td>
+                            <td data-label="Amount" class="mono-cell">&#8369;10,990</td>
+                            <td data-label="Status"><span class="badge badge-success">Shipped</span></td>
+                            <td data-label="Action"><a href="#edit-order" class="table-link">Details</a></td>
+                        </tr>
+
+                        <tr>
+                            <td data-label="Customer">
+                            <div class="table-user">
+                                <span class="avatar-circle sm">DT</span>
+                                <div>
+                                <strong>David Tan</strong>
+                                <span>konekt.ph/davidtan</span>
+                                </div>
+                            </div>
+                            </td>
+                            <td data-label="Edition">Matte Obsidian PVC</td>
+                            <td data-label="Amount" class="mono-cell">&#8369;1,299</td>
+                            <td data-label="Status"><span class="badge badge-danger">Suspended</span></td>
+                            <td data-label="Action"><a href="#edit-order" class="table-link">Review</a></td>
+                        </tr>
+                        </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Card Stock & System Settings -->
+          <div class="admin-side-stack" id="inventory">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>NFC Stock Inventory</h2>
+                <span class="mono-tag">MANILA HUB</span>
+              </div>
+
+              <div class="stock-list">
+                <div class="stock-item">
+                  <div class="stock-top">
+                    <span>Matte Obsidian PVC (NTAG215)</span>
+                    <strong>420 units</strong>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 84%;"></div></div>
+                </div>
+
+              <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" id="tapGenerateCardBtn" class="btn btn-primary btn-sm btn-full">
+                  Tap Blank NFC / Generate KNKT Code
+                </button>
+                <div style="display: flex; gap: 8px;">
+                  <input type="number" id="bulkCardCountInput" class="input-field input-sm" min="1" max="100" value="10" aria-label="Bulk card count" />
+                  <button type="button" id="generateBulkCardsBtn" class="btn btn-secondary btn-sm">Generate Batch</button>
+                  <button type="button" id="exportCardsCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+                </div>
+                <p id="nfcTapStatusText" class="helper-subtext" style="margin: 0;">Ready to generate unclaimed KNKT-XXX-XXX codes.</p>
+              </div>
+
+                <div class="stock-item">
+                  <div class="stock-top">
+                    <span>Brushed Titanium Metal</span>
+                    <strong>115 units</strong>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 46%;"></div></div>
+                </div>
+
+                <div class="stock-item">
+                  <div class="stock-top">
+                    <span>24K Gold Laser Edition</span>
+                    <strong class="text-danger">28 units</strong>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill danger" style="width: 18%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Platform Controls</h2>
+              </div>
+
+              <div class="control-list">
+                <label class="control-row">
+                  <div>
+                    <strong>New Account Registrations</strong>
+                    <span>Allow public signups on auth.html</span>
+                  </div>
+                  <input type="checkbox" checked />
+                </label>
+
+                <label class="control-row">
+                  <div>
+                    <strong>Express Same-Day Metro Manila</strong>
+                    <span>Show Grab/Lalamove option at checkout</span>
+                  </div>
+                  <input type="checkbox" checked />
+                </label>
+
+                <label class="control-row">
+                  <div>
+                    <strong>Custom Laser Engraving Queue</strong>
+                    <span>Accept custom SVG logo uploads</span>
+                  </div>
+                  <input type="checkbox" checked />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const token = localStorage.getItem('konekt_token');
+      if (!token) {
+        window.location.href = 'auth.html';
+        return;
+      }
+
+      const tbody = document.querySelector('.data-table tbody');
+      const searchInput = document.querySelector('.filter-bar input[type="search"]');
+      let allOrders = [];
+
+      function badgeClass(status) {
+        if (status === 'active' || status === 'shipped') return 'badge-success';
+        if (status === 'suspended') return 'badge-danger';
+        return 'badge-warning';
+      }
+
+      function renderOrders(list) {
+        if (!tbody) return;
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="5">No card orders yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map((o) => {
+          const name = o.full_name || 'Unassigned';
+          const handle = o.handle ? `konekt.ph/${o.handle}` : (o.email || '');
+          const initials = name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('') || 'KN';
+          const nextStatus = o.status === 'active' ? 'suspended' : 'active';
+          const actionLabel = o.status === 'active' ? 'Suspend' : 'Activate';
+
+          return `
+            <tr>
+              <td data-label="Customer">
+                <div class="table-user">
+                  <span class="avatar-circle sm">${initials}</span>
+                  <div>
+                    <strong>${name}</strong>
+                    <span>${handle}</span>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Edition">${o.edition} (${o.card_code})</td>
+              <td data-label="Amount" class="mono-cell">&#8369;${Number(o.amount_php).toLocaleString()}</td>
+              <td data-label="Status"><span class="badge ${badgeClass(o.status)}">${o.status}</span></td>
+              <td data-label="Action">
+                <button type="button" class="table-link" style="background:none;border:none;cursor:pointer;" data-card-id="${o.id}" data-next-status="${nextStatus}">${actionLabel}</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function loadAdmin() {
+        const res = await fetch('/api/admin/overview', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) {
+          alert('Admin access is required to view this console.');
+          window.location.href = 'dashboard.html';
+          return;
+        }
+        const data = await res.json();
+        allOrders = data.orders || [];
+
+        const statCards = document.querySelectorAll('.stats-grid .stat-card');
+        if (statCards[1]) {
+          const val = statCards[1].querySelector('.stat-value');
+          if (val) val.textContent = Number(data.registeredUsers || 0).toLocaleString();
+        }
+        if (statCards[2]) {
+          const pendingCount = allOrders.filter((o) => ['pending', 'engraving'].includes(o.status)).length;
+          const val = statCards[2].querySelector('.stat-value');
+          if (val) val.textContent = `${pendingCount} Orders`;
+        }
+
+        renderOrders(allOrders);
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.toLowerCase().trim();
+          const filtered = allOrders.filter((o) =>
+            (o.full_name || '').toLowerCase().includes(q) ||
+            (o.handle || '').toLowerCase().includes(q) ||
+            (o.card_code || '').toLowerCase().includes(q)
+          );
+          renderOrders(filtered);
+        });
+      }
+
+      if (tbody) {
+        tbody.addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-card-id]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-card-id');
+          const status = btn.getAttribute('data-next-status');
+          const res = await fetch(`/api/admin/cards/${id}/status`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ status }),
+          });
+          if (res.ok) loadAdmin();
+        });
+      }
+
+      loadAdmin();
+    })();
+  </script>
+</body>
+</html>

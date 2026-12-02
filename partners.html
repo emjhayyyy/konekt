@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partners | KONEKT – Smart Digital Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+
+  <link rel="icon" type="image/png" href="/assets/imgs/main-logo.png">
+  
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="back-link">&larr; KONEKT</a>
+
+      <nav class="pill-switcher" aria-label="Company Pages">
+        <a href="about.html" class="pill-tab">About</a>
+        <a href="contact.html" class="pill-tab">Contact</a>
+        <a href="partners.html" class="pill-tab active">Partners</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN DOCUMENT CONTENT -->
+  <main class="doc-container">
+    <p class="eyebrow">KONEKT – SMART DIGITAL BUSINESS</p>
+    <h1 class="doc-title">Partners &amp; Collaborations</h1>
+    <p class="doc-meta">
+      Program Status: Open for 2026 &nbsp;&bull;&nbsp; Corporate, Resellers &amp; Creators
+    </p>
+
+    <!-- SUMMARY BOX -->
+    <div class="summary-box">
+      <p class="summary-text">
+        KONEKT collaborates with businesses, print studios, event organizers, and content creators to bring smart NFC digital business cards to wider communities across the Philippines.
+      </p>
+      <div class="summary-divider"></div>
+      <div class="summary-grid">
+        <div>
+          <span class="summary-label">Partnerships Desk</span>
+          <a href="mailto:partners@konekt.ph" class="summary-value link">partners@konekt.ph</a>
+        </div>
+        <div>
+          <span class="summary-label">Eligible Programs</span>
+          <span class="summary-value">Corporate &bull; Resellers &bull; Creators</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section class="doc-section">
+      <h2><span class="sec-num">1.</span> Partnership Programs</h2>
+      <p>
+        We offer three flexible ways to partner with KONEKT depending on your organization or audience:
+      </p>
+      <ul class="doc-list">
+        <li><strong>Corporate &amp; Team Accounts:</strong> Equip your entire salesforce, real estate team, or company staff with unified custom-branded NFC cards and centralized onboarding.</li>
+        <li><strong>Authorized Resellers &amp; Print Shops:</strong> Bundle KONEKT's digital profile platform with your own custom card printing services at wholesale partner rates.</li>
+        <li><strong>Creators, Communities &amp; Events:</strong> Launch co-branded NFC cards, VIP event passes, or creator affiliate links with dedicated referral perks.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="doc-section">
+      <h2><span class="sec-num">2.</span> Partner Benefits</h2>
+      <p>
+        Approved partners receive direct access to wholesale pricing tiers, priority card production, custom graphic layout assistance, and dedicated technical support for all linked member profiles.
+      </p>
+    </section>
+
+    <!-- SECTION 3: PARTNER APPLICATION FORM -->
+    <section class="doc-section">
+      <h2><span class="sec-num">3.</span> Apply to Become a Partner</h2>
+      <p>
+        Share a few details about your company, store, or community below and we will reach out with our partner deck and pricing tiers.
+      </p>
+
+      <form id="partnerForm" class="doc-form">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pName">Contact Person</label>
+            <input type="text" id="pName" placeholder="Alex Reyes" required />
+          </div>
+          <div class="field">
+            <label for="pCompany">Company / Brand / Page Name</label>
+            <input type="text" id="pCompany" placeholder="Your Business or Brand" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pEmail">Work Email</label>
+            <input type="email" id="pEmail" placeholder="alex@company.com" required />
+          </div>
+          <div class="field">
+            <label for="pProgram">Partnership Track</label>
+            <select id="pProgram" required>
+              <option value="" disabled selected>Choose a track</option>
+              <option value="corporate">Corporate / Team Cards</option>
+              <option value="reseller">Reseller / Print Studio</option>
+              <option value="creator">Creator / Event Collaboration</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pDetails">Collaboration Details &amp; Estimated Volume</label>
+          <textarea id="pDetails" rows="4" placeholder="Tell us about your team size, audience, or estimated card quantity..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-lime">Submit Partner Application</button>
+        <p class="form-status" id="partnerStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="/src/pages.js"></script>
+</body>
+</html>
